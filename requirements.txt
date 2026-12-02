@@ -1,0 +1,6 @@
+cvxpy
+numpy
+pandas
+scipy
+matplotlib
+seaborn
