@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import sys
 import numpy as np
@@ -9,6 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 from scipy.spatial import ConvexHull
+
 # =========================================================
 # 1. PATHS AND SETTINGS
 # =========================================================
@@ -278,9 +278,9 @@ def plot_objective_function(
     assets, mu, sigma, base_weights, target_return
 ):
 
-    # Use AAPL and META as the two plotted variables
+    # Use AAPL and GOOGL as the two plotted variables
     i = assets.index("AAPL")
-    j = assets.index("META")
+    j = assets.index("GOOGL")
 
     # AMZN will be adjusted to keep total weights = 1
     k = assets.index("AMZN")
@@ -335,10 +335,10 @@ def plot_objective_function(
     )
 
     ax.set_xlabel("AAPL Weight")
-    ax.set_ylabel("META Weight")
+    ax.set_ylabel("GOOGL Weight")
     ax.set_zlabel("Portfolio Variance")
 
-    ax.set_title("Stage 1 - Convex Objective Function")
+    ax.set_title("Stage 1 - Convex Objective Function (AAPL vs GOOGL)")
 
     plt.tight_layout()
 
@@ -355,6 +355,8 @@ def plot_objective_function(
 # =========================================================
 
 def plot_convex_hull(mu, assets, target_return):
+
+    np.random.seed(42)
 
     # Generate random portfolios
     random_weights = np.random.dirichlet(
@@ -374,9 +376,9 @@ def plot_convex_hull(mu, assets, target_return):
         print("Not enough feasible portfolios for Convex Hull.")
         return
 
-    # Project feasible portfolios onto AAPL and META weights
+    # Project feasible portfolios onto AAPL and GOOGL weights
     i = assets.index("AAPL")
-    j = assets.index("META")
+    j = assets.index("GOOGL")
 
     points = feasible_weights[:, [i, j]]
 
@@ -410,9 +412,9 @@ def plot_convex_hull(mu, assets, target_return):
     )
 
     plt.xlabel("AAPL Weight")
-    plt.ylabel("META Weight")
+    plt.ylabel("GOOGL Weight")
 
-    plt.title("Stage 1 - Convex Hull of Feasible Portfolios")
+    plt.title("Stage 1 - Convex Hull of Feasible Portfolios (AAPL vs GOOGL)")
 
     plt.legend()
     plt.grid(alpha=0.3)
@@ -464,8 +466,6 @@ def main():
         N_FRONTIER_POINTS
     )
 
-
-
     # Save results
     records = []
 
@@ -511,7 +511,6 @@ def main():
         RESULTS_DIR / "stage1_results.csv",
         index=False
     )
-
 
     # Generate visualizations
     plot_efficient_frontier(
